@@ -6,17 +6,31 @@
   const status = document.querySelector('#personal-chat-status');
   const send = document.querySelector('#personal-chat-send');
   const reset = document.querySelector('#personal-chat-reset');
+  const connect = document.querySelector('#personal-chat-connect');
   const dashboardPrompts = [...document.querySelectorAll('.desktop-prompt, .live-prompt')];
+  const pagesPaths = ['/rasel-ai-tools/', '/rasel-ai-tools/index.html'];
+  const onPages = location.origin === 'https://khairun4000-code.github.io' && pagesPaths.includes(location.pathname);
+  const endpoint = onPages ? 'http://127.0.0.1:8890/api/chat' : '/api/chat';
+  const draftKey = 'rasel-ai.connection-draft';
   const replies = {
     quota: ['Gemini’s usage limit has been reached. Try again later.', 'Gemini-এর ব্যবহারের সীমা শেষ হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।'],
     key: ['Gemini could not use the API key. Check the key and project.', 'Gemini API key ব্যবহার করতে পারেনি। কী ও Google প্রজেক্টটি দেখুন।'],
     blocked: ['Gemini could not return an answer for this question.', 'Gemini এই প্রশ্নের উত্তর দিতে পারেনি।'],
     invalid: ['This question or conversation is too long. Try a shorter question or start a new conversation.', 'প্রশ্ন বা কথোপকথনটি বেশি দীর্ঘ। ছোট প্রশ্ন করুন অথবা নতুন কথোপকথন শুরু করুন।'],
     unavailable: ['Could not reach Gemini. Try again in a moment.', 'Gemini-এর সঙ্গে সংযোগ হয়নি। একটু পরে আবার চেষ্টা করুন।'],
+    connect: ['Connect Gemini on this computer to send your question.', 'প্রশ্ন পাঠাতে এই কম্পিউটারে Gemini সংযোগ দিন।'],
+    localAccess: ['Keep Rasel AI running on this computer. Open this page in Chrome and allow local network access if asked.', 'এই কম্পিউটারে Rasel AI চালু রাখুন। পেজটি Chrome-এ খুলুন এবং চাইলে লোকাল নেটওয়ার্ক অ্যাক্সেস Allow করুন।'],
   };
-  const history = [];
+  const conversation = [];
+  let session = '';
   let busy = false;
   let opener = null;
+
+  if (onPages && location.hash.startsWith('#rasel-session=')) {
+    const candidate = new URLSearchParams(location.hash.slice(1)).get('rasel-session');
+    if (/^[A-Za-z0-9_-]{43}$/.test(candidate || '')) session = candidate;
+    history.replaceState(history.state, '', location.pathname + location.search);
+  }
 
   function localized(english, bengali) {
     return document.documentElement.lang === 'bn' ? bengali : english;
@@ -29,7 +43,13 @@
     const dashboard = document.querySelector('#dashboard-dialog');
     if (dashboard.open) dashboard.close();
     dialog.showModal();
+    if (onPages && !session) showConnect('connect');
     input.focus();
+  }
+
+  function showConnect(problem) {
+    connect.hidden = false;
+    status.textContent = localized(...replies[problem]);
   }
 
   function addMessage(role, content) {
@@ -50,8 +70,8 @@
   function requestMessages(question) {
     const context = [question];
     let length = question.content.length;
-    for (let index = history.length - 2; index >= 0; index -= 2) {
-      const pair = history.slice(index, index + 2);
+    for (let index = conversation.length - 2; index >= 0; index -= 2) {
+      const pair = conversation.slice(index, index + 2);
       length += pair[0].content.length + pair[1].content.length;
       if (length > 12_000) break;
       context.unshift(...pair);
@@ -61,6 +81,11 @@
 
   async function ask(content) {
     if (!content || busy) return;
+    if (onPages && !session) {
+      input.value = content;
+      showConnect('connect');
+      return;
+    }
     busy = true;
     send.disabled = true;
     reset.disabled = true;
@@ -71,9 +96,15 @@
 
     try {
       const question = { role: 'user', content };
-      const response = await fetch('/api/chat', {
+      const response = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        mode: 'cors',
+        credentials: 'omit',
+        ...(onPages ? { targetAddressSpace: 'loopback' } : {}),
+        headers: {
+          'Content-Type': 'application/json',
+          ...(onPages ? { 'X-Rasel-Session': session } : {}),
+        },
         body: JSON.stringify({ messages: requestMessages(question) }),
         signal: AbortSignal.timeout(60_000),
       });
@@ -82,14 +113,22 @@
         const problem = Object.hasOwn(replies, result.error) ? result.error : 'unavailable';
         throw new Error(problem);
       }
-      history.push(question, { role: 'assistant', content: result.reply.slice(0, 4000) });
-      if (history.length > 6) history.splice(0, 2);
+      conversation.push(question, { role: 'assistant', content: result.reply.slice(0, 4000) });
+      if (conversation.length > 6) conversation.splice(0, 2);
       addMessage('assistant', result.reply);
+      connect.hidden = true;
       status.textContent = '';
     } catch (error) {
       pending.remove();
       input.value = content;
-      status.textContent = localized(...(Object.hasOwn(replies, error.message) ? replies[error.message] : replies.unavailable));
+      if (error.message === 'connect') {
+        session = '';
+        showConnect('connect');
+      } else if (onPages && error instanceof TypeError) {
+        showConnect('localAccess');
+      } else {
+        status.textContent = localized(...(Object.hasOwn(replies, error.message) ? replies[error.message] : replies.unavailable));
+      }
     } finally {
       busy = false;
       send.disabled = false;
@@ -129,7 +168,7 @@
   });
 
   reset.addEventListener('click', () => {
-    history.length = 0;
+    conversation.length = 0;
     messages.replaceChildren();
     status.textContent = '';
     input.value = '';
@@ -137,4 +176,20 @@
   });
 
   dialog.addEventListener('close', () => { opener?.focus(); });
+
+  connect.addEventListener('click', () => {
+    try { sessionStorage.setItem(draftKey, input.value); }
+    catch { /* The connection still works if browser storage is disabled. */ }
+  });
+
+  if (session) {
+    let draft = '';
+    try {
+      draft = sessionStorage.getItem(draftKey) || '';
+      sessionStorage.removeItem(draftKey);
+    } catch { /* The connection still works if browser storage is disabled. */ }
+    openChat(document.querySelector('a[data-tool="chat"]'));
+    input.value = draft.slice(0, input.maxLength);
+    status.textContent = localized('Gemini is connected. Send your question here.', 'Gemini সংযোগ হয়েছে। এখানে প্রশ্ন পাঠান।');
+  }
 })();

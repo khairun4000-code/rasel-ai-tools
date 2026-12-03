@@ -3,9 +3,11 @@ import getpass
 from http import HTTPStatus
 from http.client import HTTPException
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from io import BytesIO
 import json
 import os
 from pathlib import Path
+from secrets import compare_digest, token_urlsafe
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 import warnings
@@ -15,6 +17,9 @@ import webbrowser
 HOST = '127.0.0.1'
 PORT = 8890
 SITE = Path(__file__).resolve().with_name('site')
+PAGES_ORIGIN = 'https://khairun4000-code.github.io'
+PAGES_URL = f'{PAGES_ORIGIN}/rasel-ai-tools/'
+SESSION_HEADER = 'X-Rasel-Session'
 MODEL = 'gemini-3.5-flash-lite'
 ENDPOINT = f'https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent'
 MAX_BODY_BYTES = 64 * 1024
@@ -23,6 +28,24 @@ MAX_MESSAGE_LENGTH = 5000
 MAX_HISTORY_LENGTH = 16000
 MAX_MESSAGES = 13
 BLOCK_REASONS = {'SAFETY', 'RECITATION', 'BLOCKLIST', 'PROHIBITED_CONTENT', 'SPII', 'IMAGE_SAFETY'}
+CONNECT_PAGE = '''<!doctype html>
+<html lang="bn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rasel AI Gemini</title>
+<style>
+:root { color-scheme: dark; font: 1rem/1.6 system-ui, sans-serif; background: #09142e; color: #edf3ff; }
+body { width: min(32rem, calc(100% - 3rem)); margin: 12vh auto; }
+h1 { line-height: 1.2; }
+button { border: 0; border-radius: .6rem; padding: .65rem 1rem; background: #6145e0; color: white; font: inherit; cursor: pointer; }
+</style>
+<main>
+<h1>Rasel AI-তে Gemini যুক্ত করুন</h1>
+<p>এই কম্পিউটারের ব্যক্তিগত Gemini সার্ভারকে Rasel AI-এর GitHub Pages লিংকের সঙ্গে যুক্ত করুন।</p>
+<form method="POST" action="/connect"><button type="submit">Connect Gemini</button></form>
+</main>
+</html>
+'''.encode('utf-8')
 
 
 class NoUpstreamRedirect(HTTPRedirectHandler):
@@ -108,6 +131,7 @@ class DashboardServer(ThreadingHTTPServer):
         self.origin = f'http://{HOST}:{self.server_port}'
         self.allowed_host = f'{HOST}:{self.server_port}'
         self.api_key = api_key
+        self.pages_session = token_urlsafe(32)
 
     def get_request(self):
         connection, address = super().get_request()
@@ -130,8 +154,8 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         # Chat activity and upstream failures stay out of the console.
         pass
 
-    def end_headers(self):
-        self.send_header('Referrer-Policy', 'no-referrer')
+    def end_headers(self, referrer_policy='no-referrer'):
+        self.send_header('Referrer-Policy', referrer_policy)
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('X-Frame-Options', 'DENY')
         super().end_headers()
@@ -140,10 +164,18 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         return self.headers.get_all('Host') == [self.server.allowed_host]
 
     def send_head(self):
-        path = Path(self.translate_path(self.path))
         if not self.host_allowed():
             self.send_error(HTTPStatus.FORBIDDEN)
             return None
+        if self.path == '/connect':
+            self.send_response(HTTPStatus.OK)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Length', str(len(CONNECT_PAGE)))
+            self.send_header('Cache-Control', 'no-store')
+            self.send_header('Content-Security-Policy', f"default-src 'none'; style-src 'unsafe-inline'; form-action 'self' {PAGES_ORIGIN}; frame-ancestors 'none'; base-uri 'none'")
+            self.end_headers(referrer_policy='same-origin')
+            return BytesIO(CONNECT_PAGE)
+        path = Path(self.translate_path(self.path))
         if not path.resolve().is_relative_to(SITE):
             self.send_error(HTTPStatus.NOT_FOUND)
             return None
@@ -153,12 +185,19 @@ class DashboardHandler(SimpleHTTPRequestHandler):
         self.send_error(HTTPStatus.NOT_FOUND)
         return None
 
+    def send_pages_cors(self):
+        self.send_header('Vary', 'Origin')
+        if self.host_allowed() and self.headers.get_all('Origin') == [PAGES_ORIGIN]:
+            self.send_header('Access-Control-Allow-Origin', PAGES_ORIGIN)
+
     def write_json(self, status, value):
         body = json.dumps(value).encode('utf-8')
         self.send_response(status)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
         self.send_header('Content-Length', str(len(body)))
         self.send_header('Cache-Control', 'no-store')
+        if self.path == '/api/chat':
+            self.send_pages_cors()
         self.end_headers()
         try:
             self.wfile.write(body)
@@ -166,10 +205,53 @@ class DashboardHandler(SimpleHTTPRequestHandler):
             # A cancelled browser request may disconnect while the AI is still generating.
             pass
 
+    def do_OPTIONS(self):
+        origin = self.headers.get_all('Origin')
+        method = self.headers.get_all('Access-Control-Request-Method')
+        headers = {
+            header.strip().lower()
+            for line in self.headers.get_all('Access-Control-Request-Headers') or []
+            for header in line.split(',')
+        }
+        if (self.path != '/api/chat' or not self.host_allowed() or origin != [PAGES_ORIGIN]
+                or method != ['POST'] or not headers <= {'content-type', SESSION_HEADER.lower()}):
+            self.send_response(HTTPStatus.FORBIDDEN)
+            self.send_header('Vary', 'Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network')
+            self.send_header('Cache-Control', 'no-store')
+            self.end_headers()
+            return
+        self.send_response(HTTPStatus.NO_CONTENT)
+        self.send_header('Access-Control-Allow-Origin', PAGES_ORIGIN)
+        self.send_header('Access-Control-Allow-Methods', 'POST')
+        self.send_header('Access-Control-Allow-Headers', f'Content-Type, {SESSION_HEADER}')
+        self.send_header('Vary', 'Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network')
+        if self.headers.get_all('Access-Control-Request-Private-Network') == ['true']:
+            self.send_header('Access-Control-Allow-Private-Network', 'true')
+        self.send_header('Cache-Control', 'no-store')
+        self.end_headers()
+
+    def pair_pages(self):
+        if self.headers.get_all('Origin') != [self.server.origin]:
+            return self.write_json(HTTPStatus.FORBIDDEN, {'error': 'invalid'})
+        self.send_response(HTTPStatus.SEE_OTHER)
+        self.send_header('Location', f'{PAGES_URL}#rasel-session={self.server.pages_session}')
+        self.send_header('Cache-Control', 'no-store')
+        self.send_header('Content-Length', '0')
+        self.end_headers()
+
     def do_POST(self):
+        if not self.host_allowed():
+            return self.write_json(HTTPStatus.FORBIDDEN, {'error': 'invalid'})
+        if self.path == '/connect':
+            return self.pair_pages()
         if self.path != '/api/chat':
             return self.write_json(HTTPStatus.NOT_FOUND, {'error': 'invalid'})
-        if not self.host_allowed() or self.headers.get_all('Origin') != [self.server.origin]:
+        origin = self.headers.get_all('Origin')
+        if origin == [PAGES_ORIGIN]:
+            session = self.headers.get_all(SESSION_HEADER) or []
+            if len(session) != 1 or not session[0].isascii() or not compare_digest(session[0], self.server.pages_session):
+                return self.write_json(HTTPStatus.UNAUTHORIZED, {'error': 'connect'})
+        elif origin != [self.server.origin]:
             return self.write_json(HTTPStatus.FORBIDDEN, {'error': 'invalid'})
         if self.headers.get_content_type() != 'application/json' or self.headers.get('Transfer-Encoding'):
             return self.write_json(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, {'error': 'invalid'})
