@@ -2,10 +2,21 @@
 
 [Rasel AI ড্যাশবোর্ড খুলুন](https://khairun4000-code.github.io/rasel-ai-tools/)
 
-## ব্যক্তিগত Gemini চ্যাট
+## কীভাবে ব্যবহার করবেন
 
-1. [লোকাল Gemini সংস্করণের ZIP](https://github.com/khairun4000-code/rasel-ai-tools/archive/refs/heads/personal-gemini.zip) Extract করে `Start_Rasel_AI.cmd` চালান। Windows-এ Python 3.10 বা তার পরের সংস্করণ দরকার। সার্ভার আগে থেকেই চালু থাকলে এই ধাপটি বাদ দিন।
-2. একই কম্পিউটারে Chrome দিয়ে অনলাইন ড্যাশবোর্ড খুলে **AI Chat** বেছে নিন। **Connect Gemini on this computer** চাপুন। লোকাল সংযোগ পেজে **Connect Gemini** বেছে নিলে ড্যাশবোর্ডে ফিরে আসবেন।
-3. প্রশ্ন পাঠান। Chrome লোকাল নেটওয়ার্কের অনুমতি চাইলে **Allow** দিন। উত্তর ড্যাশবোর্ডের ভেতরেই দেখা যাবে। ট্যাব রিফ্রেশ করলে আবার সংযোগ দিতে হবে।
+AI Chat-এ ChatGPT বা Gemini বেছে নিন। ড্যাশবোর্ডের প্রশ্নের ঘরে লিখলে প্রশ্নটি কপি করে ওই সাইটে পেস্ট করতে পারবেন। চ্যাট উত্তর ChatGPT/Gemini-র সাইটেই আসে; এই লিংক-ভিত্তিক ব্যবহারে API key লাগে না।
 
-Gemini API key লোকাল সার্ভার ব্যবহার করে। সার্ভারের কোড ও লঞ্চার [`personal-gemini` ব্রাঞ্চে](https://github.com/khairun4000-code/rasel-ai-tools/tree/personal-gemini) আছে। অন্য সাতটি AI টুল নতুন ট্যাবে তাদের নিজস্ব সাইটে খুলবে।
+বাকি কার্ডগুলো সংশ্লিষ্ট সেবার সাইটে খোলে। কিছু সেবায় অ্যাকাউন্ট, বয়সের শর্ত, ফ্রি ব্যবহারের সীমা বা পেইড প্ল্যান থাকতে পারে।
+
+## বর্তমান লিংক
+
+- Chat: ChatGPT ও Gemini
+- Image: Gemini Nano Banana
+- Video: Adobe Firefly Video
+- Voice: ElevenLabs
+- Writing: Grammarly
+- Coding: GitHub Copilot
+- Documents: Grammarly AI
+- Translate: Google Translate
+
+সাইটটি GitHub Pages-এ হোস্ট করা স্থির ওয়েবসাইট। এই সংস্করণে Rasel AI-এর নিজস্ব লগইন, অ্যাডমিন কন্ট্রোল বা API-ভিত্তিক ইন-পেজ উত্তর নেই; সেগুলোর জন্য আলাদা অথেনটিকেশন ও ব্যাকএন্ড সার্ভিস লাগবে।
