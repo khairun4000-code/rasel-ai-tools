@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030b27">
+  <meta name="description" content="Rasel AI brings eight AI tools for chat, images, video, voice, writing, coding, documents and translation into one dashboard.">
+  <title>Rasel AI — Your AI, Your Power.</title>
+  <link rel="icon" type="image/webp" href="assets/chat.webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <script src="dashboard.js" defer></script>
+  <noscript><style>#desktop {display:none!important}.responsive {display:flex!important}</style></noscript>
+</head>
+<body>
+  <div id="desktop" class="desktop" aria-label="Rasel AI">
+    <img class="reference-art" src="assets/reference.png" width="1600" height="900" alt="" fetchpriority="high">
+    <aside aria-label="Rasel AI sidebar">
+      <button class="desktop-control" style="--x:73;--y:241;--w:140;--h:36" data-action="upgrade"><span class="sr-only">Pro Member</span></button>
+      <nav id="desktop-navigation" aria-label="Main navigation">
+        <a class="desktop-control" style="--x:15;--y:301;--w:248;--h:50" href="./" aria-current="page"><span class="sr-only">Home</span></a>
+      </nav>
+      <nav aria-label="Dashboard navigation">
+        <button class="desktop-control" style="--x:24;--y:705;--w:233;--h:36" data-action="dashboard"><span class="sr-only">My Dashboard</span></button>
+        <button class="desktop-control" style="--x:24;--y:741;--w:233;--h:35" data-action="settings"><span class="sr-only">Settings</span></button>
+        <button class="desktop-control" style="--x:24;--y:776;--w:233;--h:36" data-action="help"><span class="sr-only">Help &amp; Support</span></button>
+      </nav>
+      <button class="desktop-control" style="--x:24;--y:827;--w:232;--h:54" data-action="logout"><span class="sr-only">Logout</span></button>
+    </aside>
+    <main>
+      <header>
+        <h1 class="sr-only">Rasel AI — Smarter AI for a Better Bangladesh</h1>
+        <p class="sr-only">Learn. Create. Work. Grow.</p>
+        <button class="desktop-control" style="--x:1163;--y:24;--w:150;--h:49" data-action="language"><span class="sr-only">English · Change language</span></button>
+        <button class="desktop-control" style="--x:1342;--y:23;--w:52;--h:49" data-action="notifications"><span class="sr-only">Notifications</span></button>
+        <button class="desktop-control" style="--x:1408;--y:24;--w:176;--h:49" data-action="upgrade"><span class="sr-only">Upgrade Plan</span></button>
+      </header>
+      <form class="desktop-prompt" action="https://chatgpt.com/" method="get" target="_blank" rel="noopener noreferrer">
+        <label class="sr-only" for="desktop-question">Ask anything to Rasel AI</label>
+        <input id="desktop-question" name="q" type="text" placeholder="Ask anything to Rasel AI..." maxlength="2000" autocomplete="off">
+        <span class="desktop-prompt-mask" aria-hidden="true"></span>
+        <button class="desktop-control" type="submit" title="Open prompt in ChatGPT"><span class="sr-only">Open prompt in ChatGPT (new tab)</span></button>
+      </form>
+      <section aria-labelledby="desktop-tools-title">
+        <h2 class="sr-only" id="desktop-tools-title">Explore AI Tools</h2>
+        <button class="desktop-control" style="--x:1162;--y:456;--w:108;--h:40" data-action="tools"><span class="sr-only">See all AI tools</span></button>
+        <div id="desktop-cards"></div>
+      </section>
+      <aside class="sr-only">
+        <h2>Quick Access</h2>
+        <p>Access your AI tools in Bangla and English, on desktop or mobile.</p>
+        <p>Together for a Smarter Bangladesh.</p>
+      </aside>
+    </main>
+  </div>
+
+  <div class="responsive" id="responsive">
+    <aside class="live-sidebar" aria-label="Rasel AI">
+      <a href="./" class="live-profile"><img src="assets/founder.jpg" width="68" height="68" alt=""><span><strong>Rasel AI</strong><small data-en="Your AI, Your Power." data-bn="তোমার এআই, তোমার শক্তি।">Your AI, Your Power.</small></span></a>
+      <button class="live-menu" type="button" aria-controls="live-navigation" aria-expanded="false" data-en="☰ Menu" data-bn="☰ মেনু">☰ Menu</button>
+      <nav class="live-navigation" id="live-navigation" aria-label="Main navigation" data-label-en="Main navigation" data-label-bn="প্রধান মেনু">
+        <a class="live-nav" href="./" aria-current="page"><span aria-hidden="true">⌂</span><span data-en="Home" data-bn="হোম">Home</span></a>
+        <div id="live-tool-nav"></div>
+        <button class="live-nav" type="button" data-action="dashboard"><span aria-hidden="true">▦</span><span data-en="My Dashboard" data-bn="আমার ড্যাশবোর্ড">My Dashboard</span></button>
+        <button class="live-nav" type="button" data-action="settings"><span aria-hidden="true">⚙</span><span data-en="Settings" data-bn="সেটিংস">Settings</span></button>
+        <button class="live-nav" type="button" data-action="help"><span aria-hidden="true">ⓘ</span><span data-en="Help &amp; Support" data-bn="সহায়তা">Help &amp; Support</span></button>
+        <button class="live-nav" type="button" data-action="logout"><span aria-hidden="true">⇥</span><span data-en="Logout" data-bn="লগআউট">Logout</span></button>
+      </nav>
+    </aside>
+
+    <main class="live-main">
+      <section class="live-hero" aria-labelledby="live-headline">
+        <div class="live-topbar">
+          <a class="live-brand" href="./"><img src="assets/brand.webp" width="400" height="100" alt="Rasel AI — Your AI, Your Power."></a>
+          <div class="live-utilities">
+            <button type="button" data-action="language" data-en="English ⌄" data-bn="বাংলা ⌄" data-label-en="Change language" data-label-bn="ভাষা পরিবর্তন করুন" aria-label="Change language">English ⌄</button>
+            <button type="button" data-action="notifications" data-label-en="Notifications" data-label-bn="নোটিফিকেশন" aria-label="Notifications">🔔</button>
+            <button type="button" data-action="upgrade" data-en="◇ Upgrade Plan" data-bn="◇ প্ল্যান আপগ্রেড">◇ Upgrade Plan</button>
+          </div>
+        </div>
+        <div class="live-hero-copy">
+          <h1 id="live-headline"><span data-en="Smarter AI for" data-bn="উন্নত বাংলাদেশের জন্য">Smarter AI for</span> <em data-en="a Better Bangladesh" data-bn="আরও স্মার্ট এআই">a Better Bangladesh</em></h1>
+          <p data-en="Learn · Create · Work · Grow" data-bn="শিখুন · তৈরি করুন · কাজ করুন · এগিয়ে যান">Learn · Create · Work · Grow</p>
+        </div>
+      </section>
+
+      <form class="live-prompt" action="https://chatgpt.com/" method="get" target="_blank" rel="noopener noreferrer">
+        <img src="assets/bot.webp" width="112" height="81" alt="">
+        <label class="sr-only" for="live-question" data-en="Ask anything to Rasel AI" data-bn="Rasel AI-কে কিছু জিজ্ঞাসা করুন">Ask anything to Rasel AI</label>
+        <input id="live-question" name="q" type="text" placeholder="Ask anything to Rasel AI..." data-placeholder-en="Ask anything to Rasel AI..." data-placeholder-bn="Rasel AI-কে কিছু জিজ্ঞাসা করুন..." maxlength="2000" autocomplete="off">
+        <button type="submit" aria-label="Open prompt in ChatGPT (new tab)" data-label-en="Open prompt in ChatGPT (new tab)" data-label-bn="নতুন ট্যাবে ChatGPT-তে প্রশ্ন খুলুন"><img src="assets/send.webp" width="56" height="56" alt=""></button>
+      </form>
+
+      <div class="live-tools-layout">
+        <section class="live-tools" aria-labelledby="live-tools-title">
+          <div class="live-heading">
+            <h2 id="live-tools-title"><span aria-hidden="true">⭐</span> <span data-en="Explore AI Tools" data-bn="এআই টুলস দেখুন">Explore AI Tools</span></h2>
+            <button type="button" data-action="tools" data-en="See All →" data-bn="সব দেখুন →">See All →</button>
+          </div>
+          <div class="live-cards" id="live-cards">
+            <a class="live-card" data-tool="chat" data-provider="ChatGPT" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><img src="assets/chat.webp" width="61" height="60" alt=""><span><strong data-en="AI Chat" data-bn="এআই চ্যাট">AI Chat</strong><small data-en="Ask, think, get answers" data-bn="প্রশ্ন করুন, উত্তর পান">Ask, think, get answers</small></span><span class="live-arrow" aria-hidden="true">→</span></a>
+            <a class="live-card" data-tool="image" data-provider="Adobe Firefly" href="https://firefly.adobe.com/generate/image" target="_blank" rel="noopener noreferrer"><img src="assets/image.webp" width="61" height="60" alt=""><span><strong data-en="AI Image Generator" data-bn="এআই ইমেজ জেনারেটর">AI Image Generator</strong><small data-en="Create stunning images" data-bn="লেখা থেকে ছবি তৈরি করুন">Create stunning images</small></span><span class="live-arrow" aria-hidden="true">→</span></a>
+            <a class="live-card" data-tool="video" data-provider="Adobe Firefly Video" href="https://firefly.adobe.com/generate/video" target="_blank" rel="noopener noreferrer"><img src="assets/video.webp" width="61" height="60" alt=""><span><strong data-en="AI Video Generator" data-bn="এআই ভিডিও জেনারেটর">AI Video Generator</strong><small data-en="Turn ideas into videos" data-bn="ধারণা থেকে ভিডিও বানান">Turn ideas into videos</small></span><span class="live-arrow" aria-hidden="true">→</span></a>
+            <a class="live-card" data-tool="voice" data-provider="Speechma" href="https://speechma.com/bengali-text-to-speech" target="_blank" rel="noopener noreferrer"><img src="assets/voice.webp" width="61" height="59" alt=""><span><strong data-en="AI Voice" data-bn="এআই ভয়েস">AI Voice</strong><small data-en="Text to speech &amp; more" data-bn="লেখা থেকে ভয়েস বানান">Text to speech &amp; more</small></span><span class="live-arrow" aria-hidden="true">→</span></a>
+            <a class="live-card" data-tool="writing" data-provider="Grammarly" href="https://www.grammarly.com/ai-writer" target="_blank" rel="noopener noreferrer"><img src="assets/writing.webp" width="61" height="59" alt=""><span><strong data-en="AI Writing" data-bn="এআই রাইটিং">AI Writing</strong><small data-en="Write anything easily" data-bn="সহজে খসড়া তৈরি করুন">Write anything easily</small></span><span class="live-arrow" aria-hidden="true">→</span></a>
+            <a class="live-card" data-tool="coding" data-provider="GitHub Copilot" href="https://github.com/copilot" target="_blank" rel="noopener noreferrer"><img src="assets/coding.webp" width="61" height="59" alt=""><span><strong data-en="AI Coding" data-bn="এআই কোডিং">AI Coding</strong><small data-en="Code &amp; debug smarter" data-bn="কোড লিখুন ও ভুল ঠিক করুন">Code &amp; debug smarter</small></span><span class="live-arrow" aria-hidden="true">→</span></a>
+            <a class="live-card" data-tool="documents" data-provider="Gemini Notebook" href="https://notebook.google.com/" target="_blank" rel="noopener noreferrer"><img src="assets/documents.webp" width="61" height="59" alt=""><span><strong data-en="AI Documents" data-bn="এআই ডকুমেন্টস">AI Documents</strong><small data-en="Read, summarize &amp; more" data-bn="পড়ুন ও সারাংশ তৈরি করুন">Read, summarize &amp; more</small></span><span class="live-arrow" aria-hidden="true">→</span></a>
+            <a class="live-card" data-tool="translate" data-provider="Google Translate" href="https://translate.google.com/?sl=auto&amp;tl=bn&amp;op=translate" target="_blank" rel="noopener noreferrer"><img src="assets/translate.webp" width="61" height="59" alt=""><span><strong data-en="AI Translator" data-bn="এআই অনুবাদ">AI Translator</strong><small data-en="Translate in any language" data-bn="বিভিন্ন ভাষায় অনুবাদ করুন">Translate in any language</small></span><span class="live-arrow" aria-hidden="true">→</span></a>
+          </div>
+        </section>
+        <aside class="live-extras">
+          <section class="live-quick">
+            <h2><span aria-hidden="true">⚡</span> <span data-en="Quick Access" data-bn="দ্রুত অ্যাক্সেস">Quick Access</span></h2>
+            <ul>
+              <li data-en="Eight AI tools in one place" data-bn="এক জায়গায় আটটি এআই টুল">Eight AI tools in one place</li>
+              <li data-en="Direct links to each service" data-bn="প্রতিটি সেবার সরাসরি লিংক">Direct links to each service</li>
+              <li data-en="Multi-Device Support" data-bn="মোবাইল ও কম্পিউটারে ব্যবহারযোগ্য">Multi-Device Support</li>
+              <li data-en="Bangla &amp; English" data-bn="বাংলা ও ইংরেজি">Bangla &amp; English</li>
+              <li data-en="For a Better Bangladesh" data-bn="উন্নত বাংলাদেশের জন্য">For a Better Bangladesh</li>
+            </ul>
+          </section>
+          <img class="live-mission" src="assets/mission.webp" width="290" height="108" alt="Together for a Smarter Bangladesh." data-alt-en="Together for a Smarter Bangladesh." data-alt-bn="স্মার্ট বাংলাদেশের জন্য একসঙ্গে।">
+        </aside>
+      </div>
+      <footer class="live-footer"><span lang="bn">প্রযুক্তির শক্তিতে গড়বো উন্নত বাংলাদেশ</span><img src="assets/footer.webp" width="297" height="95" alt=""></footer>
+    </main>
+  </div>
+
+  <dialog id="dashboard-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header"><h2 id="dialog-title"></h2><form method="dialog"><button class="dialog-close" aria-label="Close" data-label-en="Close" data-label-bn="বন্ধ করুন">×</button></form></div>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>
