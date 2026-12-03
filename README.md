@@ -1,18 +1,11 @@
 # Rasel AI
 
-ZIP খুলে সব ফাইল একসঙ্গে Extract করুন। ফোল্ডারের `index.html` ব্রাউজারে খুললেই ড্যাশবোর্ড দেখা যাবে। অন্য কোথাও হোস্ট করতে চাইলে `index.html`, CSS, JavaScript ও `assets` একই গঠনে আপলোড করুন। ড্যাশবোর্ড চালাতে কোনো API key বা ইনস্টলেশন লাগবে না। বাইরের AI টুলগুলোর জন্য ইন্টারনেট লাগবে।
+[Rasel AI ড্যাশবোর্ড খুলুন](https://khairun4000-code.github.io/rasel-ai-tools/)
 
-১৬০০×৯০০ ইংরেজি ডেস্কটপ ভিউতে রেফারেন্সের আর্টওয়ার্ক ব্যবহার করা হয়েছে। তার ওপর থাকা নেভিগেশন, টুল কার্ড ও প্রশ্নের ঘর কাজ করে। মোবাইল ও বাংলা ভিউ ছোট বা বড় পর্দা অনুযায়ী সাজানো হয়। টুলের গন্তব্য বদলাতে `index.html`-এর `live-cards` অংশে লিংক সম্পাদনা করুন। সাইডবার ও ডেস্কটপ একই লিংক ব্যবহার করে।
+## ব্যক্তিগত Gemini চ্যাট
 
-| ড্যাশবোর্ড কার্ড | টুল |
-| --- | --- |
-| AI Chat | [ChatGPT](https://chatgpt.com/) |
-| AI Image Generator | [Adobe Firefly Image](https://firefly.adobe.com/generate/image) |
-| AI Video Generator | [Adobe Firefly Video](https://firefly.adobe.com/generate/video) |
-| AI Voice | [Speechma বাংলা টেক্সট টু স্পিচ](https://speechma.com/bengali-text-to-speech) |
-| AI Writing | [Grammarly AI Writer](https://www.grammarly.com/ai-writer) |
-| AI Coding | [GitHub Copilot](https://github.com/copilot) |
-| AI Documents | [Gemini Notebook](https://notebook.google.com/) |
-| AI Translator | [Google Translate](https://translate.google.com/?sl=auto&tl=bn&op=translate) |
+1. [লোকাল Gemini সংস্করণের ZIP](https://github.com/khairun4000-code/rasel-ai-tools/archive/refs/heads/personal-gemini.zip) Extract করে `Start_Rasel_AI.cmd` চালান। Windows-এ Python 3.10 বা তার পরের সংস্করণ দরকার। সার্ভার আগে থেকেই চালু থাকলে এই ধাপটি বাদ দিন।
+2. একই কম্পিউটারে Chrome দিয়ে অনলাইন ড্যাশবোর্ড খুলে **AI Chat** বেছে নিন। **Connect Gemini on this computer** চাপুন। লোকাল সংযোগ পেজে **Connect Gemini** বেছে নিলে ড্যাশবোর্ডে ফিরে আসবেন।
+3. প্রশ্ন পাঠান। Chrome লোকাল নেটওয়ার্কের অনুমতি চাইলে **Allow** দিন। উত্তর ড্যাশবোর্ডের ভেতরেই দেখা যাবে। ট্যাব রিফ্রেশ করলে আবার সংযোগ দিতে হবে।
 
-কার্ডগুলো নতুন ট্যাবে সংশ্লিষ্ট টুলের সাইট খোলে। প্রশ্নের ঘর থেকে পাঠালে লেখা ChatGPT-তে যায়। কিছু সেবা ফ্রি অ্যাকাউন্ট চায় বা ফ্রি ব্যবহারে ক্রেডিট ও কোটা রাখে। ডেস্কটপ আর্টওয়ার্কের সদস্যপদ ও সংখ্যাগুলো রেফারেন্স ছবির অংশ।
+Gemini API key লোকাল সার্ভার ব্যবহার করে। সার্ভারের কোড ও লঞ্চার [`personal-gemini` ব্রাঞ্চে](https://github.com/khairun4000-code/rasel-ai-tools/tree/personal-gemini) আছে। অন্য সাতটি AI টুল নতুন ট্যাবে তাদের নিজস্ব সাইটে খুলবে।

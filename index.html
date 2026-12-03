@@ -9,7 +9,9 @@
   <link rel="icon" type="image/webp" href="assets/chat.webp">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="personal-chat.css">
   <script src="dashboard.js" defer></script>
+  <script src="personal-chat.js" defer></script>
   <noscript><style>#desktop {display:none!important}.responsive {display:flex!important}</style></noscript>
 </head>
 <body>
@@ -35,11 +37,11 @@
         <button class="desktop-control" style="--x:1342;--y:23;--w:52;--h:49" data-action="notifications"><span class="sr-only">Notifications</span></button>
         <button class="desktop-control" style="--x:1408;--y:24;--w:176;--h:49" data-action="upgrade"><span class="sr-only">Upgrade Plan</span></button>
       </header>
-      <form class="desktop-prompt" action="https://chatgpt.com/" method="get" target="_blank" rel="noopener noreferrer">
+      <form class="desktop-prompt" action="#personal-chat-dialog">
         <label class="sr-only" for="desktop-question">Ask anything to Rasel AI</label>
         <input id="desktop-question" name="q" type="text" placeholder="Ask anything to Rasel AI..." maxlength="2000" autocomplete="off">
         <span class="desktop-prompt-mask" aria-hidden="true"></span>
-        <button class="desktop-control" type="submit" title="Open prompt in ChatGPT"><span class="sr-only">Open prompt in ChatGPT (new tab)</span></button>
+        <button class="desktop-control" type="submit" title="Send to Rasel AI"><span class="sr-only">Send to Rasel AI</span></button>
       </form>
       <section aria-labelledby="desktop-tools-title">
         <h2 class="sr-only" id="desktop-tools-title">Explore AI Tools</h2>
@@ -84,11 +86,11 @@
         </div>
       </section>
 
-      <form class="live-prompt" action="https://chatgpt.com/" method="get" target="_blank" rel="noopener noreferrer">
+      <form class="live-prompt" action="#personal-chat-dialog">
         <img src="assets/bot.webp" width="112" height="81" alt="">
         <label class="sr-only" for="live-question" data-en="Ask anything to Rasel AI" data-bn="Rasel AI-কে কিছু জিজ্ঞাসা করুন">Ask anything to Rasel AI</label>
         <input id="live-question" name="q" type="text" placeholder="Ask anything to Rasel AI..." data-placeholder-en="Ask anything to Rasel AI..." data-placeholder-bn="Rasel AI-কে কিছু জিজ্ঞাসা করুন..." maxlength="2000" autocomplete="off">
-        <button type="submit" aria-label="Open prompt in ChatGPT (new tab)" data-label-en="Open prompt in ChatGPT (new tab)" data-label-bn="নতুন ট্যাবে ChatGPT-তে প্রশ্ন খুলুন"><img src="assets/send.webp" width="56" height="56" alt=""></button>
+        <button type="submit" aria-label="Send to Rasel AI" data-label-en="Send to Rasel AI" data-label-bn="Rasel AI-কে প্রশ্ন পাঠান"><img src="assets/send.webp" width="56" height="56" alt=""></button>
       </form>
 
       <div class="live-tools-layout">
@@ -98,7 +100,7 @@
             <button type="button" data-action="tools" data-en="See All →" data-bn="সব দেখুন →">See All →</button>
           </div>
           <div class="live-cards" id="live-cards">
-            <a class="live-card" data-tool="chat" data-provider="ChatGPT" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><img src="assets/chat.webp" width="61" height="60" alt=""><span><strong data-en="AI Chat" data-bn="এআই চ্যাট">AI Chat</strong><small data-en="Ask, think, get answers" data-bn="প্রশ্ন করুন, উত্তর পান">Ask, think, get answers</small></span><span class="live-arrow" aria-hidden="true">→</span></a>
+            <a class="live-card" data-tool="chat" data-provider="Gemini Flash-Lite" href="#personal-chat-dialog"><img src="assets/chat.webp" width="61" height="60" alt=""><span><strong data-en="AI Chat" data-bn="এআই চ্যাট">AI Chat</strong><small data-en="Ask, think, get answers" data-bn="প্রশ্ন করুন, উত্তর পান">Ask, think, get answers</small></span><span class="live-arrow" aria-hidden="true">→</span></a>
             <a class="live-card" data-tool="image" data-provider="Adobe Firefly" href="https://firefly.adobe.com/generate/image" target="_blank" rel="noopener noreferrer"><img src="assets/image.webp" width="61" height="60" alt=""><span><strong data-en="AI Image Generator" data-bn="এআই ইমেজ জেনারেটর">AI Image Generator</strong><small data-en="Create stunning images" data-bn="লেখা থেকে ছবি তৈরি করুন">Create stunning images</small></span><span class="live-arrow" aria-hidden="true">→</span></a>
             <a class="live-card" data-tool="video" data-provider="Adobe Firefly Video" href="https://firefly.adobe.com/generate/video" target="_blank" rel="noopener noreferrer"><img src="assets/video.webp" width="61" height="60" alt=""><span><strong data-en="AI Video Generator" data-bn="এআই ভিডিও জেনারেটর">AI Video Generator</strong><small data-en="Turn ideas into videos" data-bn="ধারণা থেকে ভিডিও বানান">Turn ideas into videos</small></span><span class="live-arrow" aria-hidden="true">→</span></a>
             <a class="live-card" data-tool="voice" data-provider="Speechma" href="https://speechma.com/bengali-text-to-speech" target="_blank" rel="noopener noreferrer"><img src="assets/voice.webp" width="61" height="59" alt=""><span><strong data-en="AI Voice" data-bn="এআই ভয়েস">AI Voice</strong><small data-en="Text to speech &amp; more" data-bn="লেখা থেকে ভয়েস বানান">Text to speech &amp; more</small></span><span class="live-arrow" aria-hidden="true">→</span></a>
@@ -129,6 +131,23 @@
   <dialog id="dashboard-dialog" aria-labelledby="dialog-title">
     <div class="dialog-header"><h2 id="dialog-title"></h2><form method="dialog"><button class="dialog-close" aria-label="Close" data-label-en="Close" data-label-bn="বন্ধ করুন">×</button></form></div>
     <div id="dialog-content"></div>
+  </dialog>
+  <dialog id="personal-chat-dialog" aria-labelledby="personal-chat-title">
+    <div class="dialog-header">
+      <div><h2 id="personal-chat-title" data-en="Rasel AI Chat" data-bn="Rasel AI চ্যাট">Rasel AI Chat</h2><p>Gemini 3.5 Flash-Lite</p></div>
+      <form method="dialog"><button class="dialog-close" aria-label="Close chat" data-label-en="Close chat" data-label-bn="চ্যাট বন্ধ করুন">×</button></form>
+    </div>
+    <div id="personal-chat-messages" role="log" aria-live="polite" aria-label="Conversation" data-label-en="Conversation" data-label-bn="কথোপকথন"></div>
+    <p id="personal-chat-status" role="status" aria-live="polite"></p>
+    <div class="personal-chat-actions">
+      <a id="personal-chat-connect" href="http://127.0.0.1:8890/connect" referrerpolicy="no-referrer" data-en="Connect Gemini on this computer" data-bn="এই কম্পিউটারে Gemini সংযোগ দিন" hidden>Connect Gemini on this computer</a>
+      <form id="personal-chat-composer">
+        <label class="sr-only" for="personal-chat-input" data-en="Your question" data-bn="আপনার প্রশ্ন">Your question</label>
+        <textarea id="personal-chat-input" rows="2" maxlength="2000" required></textarea>
+        <button id="personal-chat-send" type="submit" data-en="Send" data-bn="পাঠান">Send</button>
+      </form>
+      <button id="personal-chat-reset" type="button" data-en="New conversation" data-bn="নতুন কথোপকথন">New conversation</button>
+    </div>
   </dialog>
 </body>
 </html>

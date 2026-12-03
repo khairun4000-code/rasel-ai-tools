@@ -134,7 +134,7 @@ function rememberTool(key) {
 const views = {
   tools() {
     dialogTitle.textContent = textFor('Explore AI Tools', 'এআই টুলস দেখুন');
-    addParagraph('Each tool opens its own site in a new tab. Some services require a free account or limit free usage.', 'প্রতিটি টুল নতুন ট্যাবে তার নিজস্ব সাইটে খুলবে। কিছু সেবায় ফ্রি অ্যাকাউন্ট লাগতে পারে বা ফ্রি ব্যবহারের সীমা থাকতে পারে।');
+    addParagraph('AI Chat opens here. The other tools open their sites in new tabs and may require free accounts or have usage limits.', 'এআই চ্যাট এখানেই খুলবে। অন্য টুলগুলো নতুন ট্যাবে খুলবে এবং কিছু সেবায় ফ্রি অ্যাকাউন্ট বা ব্যবহারের সীমা থাকতে পারে।');
     addToolList(tools.keys());
   },
   language() {
@@ -144,7 +144,7 @@ const views = {
   notifications() {
     dialogTitle.textContent = textFor('Notifications', 'নোটিফিকেশন');
     addParagraph('All eight AI tool links are ready to use.', 'আটটি এআই টুলের লিংক ব্যবহার করা যাবে।');
-    addParagraph('The prompt box opens ChatGPT in a new tab.', 'প্রশ্ন পাঠালে নতুন ট্যাবে ChatGPT খুলবে।');
+    addParagraph('The prompt box opens your Gemini chat here.', 'প্রশ্ন পাঠালে Gemini চ্যাট এখানেই খুলবে।');
     addParagraph('English and Bangla are available in Settings.', 'সেটিংস থেকে বাংলা বা ইংরেজি বেছে নিতে পারবেন।');
   },
   upgrade() {
@@ -167,7 +167,7 @@ const views = {
   help() {
     dialogTitle.textContent = textFor('Help & Support', 'সহায়তা');
     addParagraph('Select an AI tool to open the provider’s site. For account, credit, or generation questions, use that provider’s help page.', 'যেকোনো এআই টুল বেছে নিলে সেই সেবার সাইট খুলবে। অ্যাকাউন্ট, ক্রেডিট বা কিছু তৈরি করার বিষয়ে প্রশ্ন থাকলে সংশ্লিষ্ট সাইটের সহায়তা পাতা দেখুন।');
-    addParagraph('The prompt box passes your text to ChatGPT when you select Send.', 'পাঠানোর বোতাম চাপলে প্রশ্নটি ChatGPT-তে খুলবে।');
+    addParagraph('When you select Send, the prompt box sends your question to Gemini and shows the answer here.', 'পাঠানোর বোতাম চাপলে প্রশ্নটি Gemini-তে যাবে এবং উত্তর এখানেই দেখাবে।');
   },
   logout() {
     dialogTitle.textContent = textFor('Logout', 'লগআউট');
